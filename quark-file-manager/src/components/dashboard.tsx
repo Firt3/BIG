@@ -3,6 +3,16 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
 import { 
   RefreshCw, 
   CheckCircle, 
@@ -16,7 +26,8 @@ import {
   Settings,
   TrendingUp,
   Wifi,
-  WifiOff
+  WifiOff,
+  Trash2
 } from 'lucide-react'
 import { quarkApi } from '@/lib/quark-api'
 import { useNotifications } from '@/hooks/use-realtime'
@@ -61,6 +72,10 @@ export function Dashboard() {
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [recentActivity, setRecentActivity] = useState<any[]>([])
   const [isInitializing, setIsInitializing] = useState(true)
+  
+  // 对话框状态
+  const [showActivityClearDialog, setShowActivityClearDialog] = useState(false)
+  const [showFileDataClearDialog, setShowFileDataClearDialog] = useState(false)
 
   // 检查Cookie状态
   const checkCookieStatus = async () => {
@@ -177,6 +192,42 @@ export function Dashboard() {
     }
   }
 
+  // 清除活动记录
+  const clearActivityRecords = () => {
+    setShowActivityClearDialog(true)
+  }
+
+  // 执行清除活动记录
+  const executeClearActivityRecords = () => {
+    localStorage.removeItem('creation-history')
+    setCreationHistory([])
+    setRecentActivity([])
+    setStats(prev => ({
+      ...prev,
+      totalFiles: 0,
+      processedFiles: 0,
+      failedFiles: 0,
+      lastRun: '暂无记录'
+    }))
+    notify.success('清除成功', '所有活动记录已清除')
+    setShowActivityClearDialog(false)
+  }
+
+  // 清除文件数据
+  const clearFileData = () => {
+    setShowFileDataClearDialog(true)
+  }
+
+  // 执行清除文件数据
+  const executeClearFileData = () => {
+    // 清除文件配置
+    localStorage.removeItem('folderConfig')
+    // 清除模板数据
+    localStorage.removeItem('file-templates')
+    notify.success('清除成功', '所有文件数据已清除')
+    setShowFileDataClearDialog(false)
+  }
+
 
   // 获取Cookie状态颜色
   const getCookieStatusColor = () => {
@@ -262,7 +313,6 @@ export function Dashboard() {
   useEffect(() => {
     updateStatsFromHistory()
   }, [creationHistory])
-  
 
   // 定期检查创建历史更新
   useEffect(() => {
@@ -322,6 +372,24 @@ export function Dashboard() {
           >
             <RefreshCw className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`} />
             刷新状态
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => setShowActivityClearDialog(true)}
+            className="text-red-600 border-red-200 hover:bg-red-50"
+          >
+            <Trash2 className="w-4 h-4 mr-2" />
+            清除活动记录
+          </Button>
+          <Button 
+            variant="outline" 
+            size="sm"
+            onClick={() => setShowFileDataClearDialog(true)}
+            className="text-amber-600 border-amber-200 hover:bg-amber-50"
+          >
+            <Trash2 className="w-4 h-4 mr-2" />
+            清除文件数据
           </Button>
         </div>
       </div>
@@ -497,6 +565,41 @@ export function Dashboard() {
           )}
         </CardContent>
       </Card>
+      {/* 清除活动记录确认对话框 */}
+      <AlertDialog open={showActivityClearDialog} onOpenChange={setShowActivityClearDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认清除活动记录</AlertDialogTitle>
+            <AlertDialogDescription>
+              此操作将清除所有创建历史记录和活动统计数据。此操作不可恢复，确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction onClick={executeClearActivityRecords} className="bg-red-600 hover:bg-red-700">
+              确认清除
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      {/* 清除文件数据确认对话框 */}
+      <AlertDialog open={showFileDataClearDialog} onOpenChange={setShowFileDataClearDialog}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>确认清除文件数据</AlertDialogTitle>
+            <AlertDialogDescription>
+              此操作将清除所有文件配置和模板数据。此操作不可恢复，确定要继续吗？
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>取消</AlertDialogCancel>
+            <AlertDialogAction onClick={executeClearFileData} className="bg-amber-600 hover:bg-amber-700">
+              确认清除
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </div>
   )
 }
