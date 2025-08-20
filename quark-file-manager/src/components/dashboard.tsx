@@ -3,6 +3,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { Progress } from '@/components/ui/progress'
+<<<<<<< HEAD
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,6 +14,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog"
+=======
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
 import { 
   RefreshCw, 
   CheckCircle, 
@@ -26,8 +29,12 @@ import {
   Settings,
   TrendingUp,
   Wifi,
+<<<<<<< HEAD
   WifiOff,
   Trash2
+=======
+  WifiOff
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
 } from 'lucide-react'
 import { quarkApi } from '@/lib/quark-api'
 import { useNotifications } from '@/hooks/use-realtime'
@@ -72,10 +79,13 @@ export function Dashboard() {
   const [isRefreshing, setIsRefreshing] = useState(false)
   const [recentActivity, setRecentActivity] = useState<any[]>([])
   const [isInitializing, setIsInitializing] = useState(true)
+<<<<<<< HEAD
   
   // 对话框状态
   const [showActivityClearDialog, setShowActivityClearDialog] = useState(false)
   const [showFileDataClearDialog, setShowFileDataClearDialog] = useState(false)
+=======
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
 
   // 检查Cookie状态
   const checkCookieStatus = async () => {
@@ -192,6 +202,7 @@ export function Dashboard() {
     }
   }
 
+<<<<<<< HEAD
   // 清除活动记录
   const clearActivityRecords = () => {
     setShowActivityClearDialog(true)
@@ -228,6 +239,8 @@ export function Dashboard() {
     setShowFileDataClearDialog(false)
   }
 
+=======
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
 
   // 获取Cookie状态颜色
   const getCookieStatusColor = () => {
@@ -313,6 +326,10 @@ export function Dashboard() {
   useEffect(() => {
     updateStatsFromHistory()
   }, [creationHistory])
+<<<<<<< HEAD
+=======
+  
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
 
   // 定期检查创建历史更新
   useEffect(() => {
@@ -373,6 +390,7 @@ export function Dashboard() {
             <RefreshCw className={`w-4 h-4 mr-2 ${isRefreshing ? 'animate-spin' : ''}`} />
             刷新状态
           </Button>
+<<<<<<< HEAD
           <Button 
             variant="outline" 
             size="sm"
@@ -391,6 +409,8 @@ export function Dashboard() {
             <Trash2 className="w-4 h-4 mr-2" />
             清除文件数据
           </Button>
+=======
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
         </div>
       </div>
 
@@ -565,6 +585,7 @@ export function Dashboard() {
           )}
         </CardContent>
       </Card>
+<<<<<<< HEAD
       {/* 清除活动记录确认对话框 */}
       <AlertDialog open={showActivityClearDialog} onOpenChange={setShowActivityClearDialog}>
         <AlertDialogContent>
@@ -600,6 +621,8 @@ export function Dashboard() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+=======
+>>>>>>> 78e3c3bfbab2b7c223c85fb2bba6bb3f16c06f6c
     </div>
   )
 }
