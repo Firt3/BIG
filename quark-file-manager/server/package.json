@@ -1,0 +1,27 @@
+{
+  "name": "quark-proxy-server",
+  "version": "1.0.0",
+  "description": "夸克网盘API代理服务器",
+  "main": "proxy-server.js",
+  "scripts": {
+    "start": "node proxy-server.js",
+    "dev": "nodemon proxy-server.js",
+    "install-deps": "npm install"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "node-fetch": "^2.7.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": [
+    "quark",
+    "proxy",
+    "api",
+    "cors"
+  ],
+  "author": "Your Name",
+  "license": "MIT"
+}
